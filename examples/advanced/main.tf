@@ -105,7 +105,7 @@ module "eks" {
 
   cluster_addons = {
     vpc-cni = {
-      resolve_conflicts    = "OVERWRITE"
+      resolve_conflicts = "OVERWRITE"
       configuration_values = jsonencode({
         env = {
           ENABLE_PREFIX_DELEGATION = "true"

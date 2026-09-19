@@ -12,12 +12,12 @@ locals {
   environment  = "production"
 
   tags = {
-    Environment  = local.environment
-    Project      = "enterprise-platform"
-    ManagedBy    = "terraform"
-    CostCenter   = "platform-engineering"
-    Compliance   = "soc2"
-    DataClass    = "confidential"
+    Environment = local.environment
+    Project     = "enterprise-platform"
+    ManagedBy   = "terraform"
+    CostCenter  = "platform-engineering"
+    Compliance  = "soc2"
+    DataClass   = "confidential"
   }
 }
 
@@ -137,7 +137,7 @@ module "eks" {
       disk_size     = 100
       ami_type      = "AL2023_x86_64_STANDARD"
       labels = {
-        "node.kubernetes.io/purpose" = "batch"
+        "node.kubernetes.io/purpose"   = "batch"
         "node.kubernetes.io/lifecycle" = "spot"
       }
       taints = [
@@ -220,7 +220,7 @@ module "eks" {
 
   cluster_addons = {
     vpc-cni = {
-      resolve_conflicts    = "OVERWRITE"
+      resolve_conflicts = "OVERWRITE"
       configuration_values = jsonencode({
         env = {
           ENABLE_PREFIX_DELEGATION = "true"
@@ -229,7 +229,7 @@ module "eks" {
       })
     }
     coredns = {
-      resolve_conflicts    = "OVERWRITE"
+      resolve_conflicts = "OVERWRITE"
       configuration_values = jsonencode({
         computeType = "Fargate"
       })
@@ -429,7 +429,7 @@ module "irsa_cluster_autoscaler" {
         Resource = "*"
         Condition = {
           StringEquals = {
-            "aws:ResourceTag/k8s.io/cluster-autoscaler/enabled"             = "true"
+            "aws:ResourceTag/k8s.io/cluster-autoscaler/enabled"               = "true"
             "aws:ResourceTag/k8s.io/cluster-autoscaler/${local.cluster_name}" = "owned"
           }
         }
