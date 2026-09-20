@@ -401,3 +401,48 @@ The IAM principal running Terraform needs the following permissions:
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+<!-- project-structure -->
+## Project structure
+
+```text
+├── .github/
+├── docs/
+│   ├── architecture.html
+│   ├── scorecard.json
+│   └── scorecard.md
+├── examples/
+│   ├── advanced/
+│   ├── basic/
+│   └── complete/
+├── modules/
+│   ├── fargate-profile/
+│   ├── irsa/
+│   └── node-group/
+├── tests/
+│   ├── main.tf
+│   ├── outputs.tf
+│   └── providers.tf
+├── .editorconfig
+├── .gitattributes
+├── CHANGELOG.md
+├── CODEOWNERS
+├── CONTRIBUTING.md
+├── INDUSTRY-ADAPTATION.md
+├── LICENSE
+├── README.md
+├── SECURITY.md
+├── data.tf
+├── iam.tf
+├── kms.tf
+├── main.tf
+├── outputs.tf
+├── security.tf
+├── variables.tf
+└── versions.tf
+```
+
+<!-- architecture -->
+## Architecture
+
+![Architecture diagram](docs/architecture.svg)
